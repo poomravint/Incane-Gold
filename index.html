@@ -184,7 +184,7 @@ function board(){
   const split=last?`ใบล่าสุดแจกคนละ <b>${Math.floor(last.v/nOf(last.id))}</b><br>เศษบนการ์ดทั้งหมด <b>${total}</b>`:`<span style="color:var(--mute)">ไม่มีสมบัติที่ยังเหลือให้แบ่ง</span>`;
   const cards=G.path.map(id=>{
     const c=card(id),x=G.removed.includes(id)?' x':'';
-    if(c.t==='t'){const tk=G.taken.includes(id);return `<div class="card t${x}${tk?' taken':''}"><div class="ic">💎</div><div class="v">${c.v}</div>${!tk&&c.v%nOf(id)?`<div class="l">เศษ ${c.v%nOf(id)}</div>`:''}<button class="tg ${tk?'':'gold'}" data-take="${id}">${tk?'เก็บแล้ว':'มีคนเก็บ?'}</button></div>`}
+    if(c.t==='t'){const tk=G.taken.includes(id);return `<div class="card t${x}${tk?' taken':''}"><div class="ic">💎</div><div class="v">${c.v}</div>${!tk&&c.v%nOf(id)?`<div class="l">เศษ ${c.v%nOf(id)}</div>`:''}<button class="tg" data-take="${id}">${tk?'เก็บแล้ว':'มีคนเก็บ?'}</button></div>`}
     if(c.t==='h')return `<div class="card h${x}"><div class="ic">${c.h.i}</div><div class="l">${c.h.n}</div></div>`;
     const tk=G.taken.includes(id);
     return `<div class="card a${tk?' taken':''}"><div class="ic">🗿</div><div class="v">${artVal(G.round)}</div><div class="l">โบราณวัตถุ</div><button class="tg ${tk?'':'gold'}" data-take="${id}">${tk?'เก็บแล้ว':'มีคนเก็บ?'}</button></div>`;
