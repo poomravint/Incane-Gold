@@ -107,7 +107,8 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s);
 
 let S={mode:null,P:{round:1,bag:0,tent:0,art:0},G:null,n:2};
-function newGame(){return{round:1,deck:mkDeck(1,[],[]),path:[],removed:[],claimed:[],taken:[],busted:false,over:false}}
+function scaleTR(p){const f=p>5?1+(p-5)*0.1:1;return TR.map(v=>Math.max(1,Math.floor(v*f)))}
+function newGame(p){return{players:p,tr:scaleTR(p),round:1,deck:mkDeck(1,[],[]),path:[],removed:[],claimed:[],taken:[],busted:false,over:false}}
 function mkDeck(round,removed,claimed){
   const d=[];
   TR.forEach((v,i)=>d.push('t'+i));
@@ -116,7 +117,7 @@ function mkDeck(round,removed,claimed){
   return d;
 }
 function card(id){
-  if(id[0]==='t')return{id,t:'t',v:TR[+id.slice(1)]};
+  if(id[0]==='t')return{id,t:'t',v:((S.G&&S.G.tr)||TR)[+id.slice(1)]};
   if(id[0]==='a')return{id,t:'a'};
   const h=HZ.find(x=>id.startsWith('h'+x.k));return{id,t:'h',k:h.k,h};
 }
@@ -184,7 +185,7 @@ function board(){
   const split=last?`ใบล่าสุดแจกคนละ <b>${Math.floor(last.v/nOf(last.id))}</b><br>เศษบนการ์ดทั้งหมด <b>${total}</b>`:`<span style="color:var(--mute)">ไม่มีสมบัติที่ยังเหลือให้แบ่ง</span>`;
   const cards=G.path.map(id=>{
     const c=card(id),x=G.removed.includes(id)?' x':'';
-    if(c.t==='t'){const tk=G.taken.includes(id);return `<div class="card t${x}${tk?' taken':''}"><div class="ic">💎</div><div class="v">${c.v}</div>${!tk&&c.v%nOf(id)?`<div class="l">เศษ ${c.v%nOf(id)}</div>`:''}<button class="tg ${tk?'':'gold'}" data-take="${id}">${tk?'เก็บแล้ว':'มีคนเก็บ?'}</button></div>`}
+    if(c.t==='t'){const tk=G.taken.includes(id);return `<div class="card t${x}${tk?' taken':''}"><div class="ic">💎</div><div class="v">${c.v}</div>${!tk&&c.v%nOf(id)?`<div class="l">เศษ ${c.v%nOf(id)}</div>`:''}<button class="tg" data-take="${id}">${tk?'เก็บแล้ว':'มีคนเก็บ?'}</button></div>`}
     if(c.t==='h')return `<div class="card h${x}"><div class="ic">${c.h.i}</div><div class="l">${c.h.n}</div></div>`;
     const tk=G.taken.includes(id);
     return `<div class="card a${tk?' taken':''}"><div class="ic">🗿</div><div class="v">${artVal(G.round)}</div><div class="l">โบราณวัตถุ</div><button class="tg ${tk?'':'gold'}" data-take="${id}">${tk?'เก็บแล้ว':'มีคนเก็บ?'}</button></div>`;
@@ -192,6 +193,7 @@ function board(){
   const hz=HZ.filter(h=>G.removed.some(r=>r.startsWith('h'+h.k)));
   return `<div class="wrap">${topbar('สนามกลาง')}
   <div class="bar">${pips(G.round)}
+   <span class="chip">ผู้เล่น <b>${G.players||'-'}</b></span>
    <span class="chip">กองเหลือ <b>${G.deck.length}</b></span>
    <span class="chip">กับดักที่ถูกนำออก ${G.removed.length?G.removed.map(id=>card(id).h.i).join(' '):'–'}</span>
    <button data-act="summary">ดูการ์ดที่เหลือ</button></div>
@@ -209,6 +211,16 @@ function board(){
   </div>`;
 }
 
+function setup(){
+  const p=S.setup||4,tr=scaleTR(p).slice().sort((a,b)=>a-b);
+  return `<div class="wrap">${topbar('ตั้งค่าเกม')}
+  <div class="panel" style="text-align:center"><p style="font-size:20px;margin:0 0 8px">จำนวนผู้เล่นทั้งหมด</p>
+  <div class="split" style="justify-content:center;gap:24px"><button class="step" style="min-height:64px;min-width:64px" data-sp="-1" aria-label="ลดผู้เล่น">−</button><b style="font-size:72px;color:var(--gold2)">${p}</b><button class="step gold" style="min-height:64px;min-width:64px" data-sp="1" aria-label="เพิ่มผู้เล่น">+</button></div>
+  <p style="color:var(--mute);margin:14px 0 4px">ค่าไพ่สมบัติที่ใช้ในเกม (สูงสุด <b style="color:var(--gold2)">${tr[tr.length-1]}</b>)</p>
+  <div style="font-size:19px;color:var(--gold2)">${tr.join(', ')}</div>
+  <p style="color:var(--mute);font-size:14px">ผู้เล่นไม่เกิน 5 คนใช้ค่ามาตรฐาน หากมากกว่านั้นค่าจะเพิ่มคนละ 10%</p>
+  <button class="gold draw" data-act="start">เริ่มเกม</button></div></div>`;
+}
 function summary(){
   const G=S.G;
   const rem=G.deck.map(card);
@@ -256,17 +268,18 @@ function endRound(){
 
 function render(){
   const a=$('#app');
-  a.innerHTML=S.mode==='player'?player():S.mode==='board'?board():home();
+  a.innerHTML=S.mode==='player'?player():S.mode==='board'?(S.G?board():setup()):home();
   const p=$('#path');if(p)p.lastElementChild&&p.lastElementChild.scrollIntoView({block:'nearest'});
 }
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset;
-  if(d.m){return set(()=>{S.mode=d.m;if(d.m==='board'&&!S.G)S.G=newGame()})}
+  if(d.m){return set(()=>{S.mode=d.m})}
   if(d.add){return set(()=>{S.P.bag=Math.max(0,S.P.bag+ +d.add)}),(()=>{const el=$('#bag');if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}})()}
   if(d.art){return set(()=>{S.P.art=Math.max(0,S.P.art+ +d.art*artVal(S.P.round))})}
-  if(d.n){return set(()=>{S.n=Math.min(12,Math.max(1,S.n+ +d.n));const G=S.G,lid=G&&G.path[G.path.length-1];if(lid&&lid[0]==='t'){G.nAt=G.nAt||{};G.nAt[lid]=S.n}})}
+  if(d.sp){return set(()=>{S.setup=Math.min(20,Math.max(2,(S.setup||4)+ +d.sp))})}
+  if(d.n){return set(()=>{S.n=Math.min(20,Math.max(1,S.n+ +d.n));const G=S.G,lid=G&&G.path[G.path.length-1];if(lid&&lid[0]==='t'){G.nAt=G.nAt||{};G.nAt[lid]=S.n}})}
   if(d.take){return set(()=>{const t=S.G.taken,i=t.indexOf(d.take);i<0?t.push(d.take):t.splice(i,1)})}
   switch(d.act){
     case'home':return set(()=>{S.mode=null});
@@ -276,8 +289,9 @@ document.addEventListener('click',e=>{
     case'preset':return ask('ทองและรอบทั้งหมดจะถูกล้าง ยืนยันรีเซ็ตเกมใหม่หรือไม่',()=>set(()=>{S.P={round:1,bag:0,tent:0,art:0}}),'รีเซ็ตเกม');
     case'draw':return set(draw);
     case'endround':return set(endRound);
-    case'breset':return ask('สำรับและรอบทั้งหมดจะเริ่มใหม่ ยืนยันรีเซ็ตเกมหรือไม่',()=>set(()=>{S.G=newGame()}),'รีเซ็ตเกม');
+    case'breset':return ask('สำรับและรอบทั้งหมดจะเริ่มใหม่ ยืนยันรีเซ็ตเกมหรือไม่',()=>set(()=>{S.G=null}),'รีเซ็ตเกม');
     case'summary':return summary();
+    case'start':return set(()=>{const p=S.setup||4;S.n=p;S.G=newGame(p)});
     case'edittent':return editTent();
     case'callcamp':return bigPop('⛺ กลับเต็นท์','c');
     case'callgo':return bigPop('⚔️ ไปกันต่อ','g');
