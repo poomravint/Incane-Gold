@@ -1,160 +1,676 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
-<head>
-<meta charset="utf-8">
-<title>Incan Gold ผู้ช่วยเล่นบอร์ดเกม</title>
-<meta name="claude:search" content="เว็บแอปผู้ช่วยเล่นบอร์ดเกม Incan Gold (Diamant) แบบออฟไลน์ มีโหมดผู้เล่นสำหรับนับทองในกระเป๋าและในเต็นท์ และโหมดสนามสำหรับจั่วการ์ดกลาง ตรวจกับดักซ้ำ ธีมวิหารอินคาสีน้ำตาลและทอง ใช้ได้ทั้งมือถือและแท็บเล็ต">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&family=Cinzel:wght@700&display=swap">
-<style>
-:root{--bg:#1d130c;--stone:#2e2016;--stone2:#3d2b1d;--line:#6b4b2c;--gold:#f0b73a;--gold2:#ffd878;--text:#f4e8d2;--mute:#b39b7a;--red:#e2503f;--green:#5fbf6a;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{margin:0;min-height:100%}
-body{background:radial-gradient(ellipse at 50% -10%,#4a3220 0,var(--bg) 60%) fixed;color:var(--text);font-family:Kanit,"Noto Sans Thai",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line);background:var(--stone2);border-radius:10px;min-height:52px;padding:8px 14px;touch-action:manipulation}
-button:active{transform:translateY(1px)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
-button:disabled{opacity:.4;cursor:not-allowed}
-.gold{background:linear-gradient(#ffd878,#e0a021);color:#2a1a08;border-color:#ffe9b0;font-weight:700}
-.green{background:#2f6b3a;border-color:#7fd68a;font-weight:700}
-.red{background:#8a2a20;border-color:#ee7d6e;font-weight:700}
-.wrap{max-width:1100px;margin:0 auto;padding:14px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.top h2{margin:0;font-family:Cinzel,Kanit,serif;color:var(--gold);font-size:clamp(18px,3vw,26px)}
-.panel{background:linear-gradient(var(--stone2),var(--stone));border:2px solid var(--line);border-radius:14px;padding:14px}
-.pips{display:flex;gap:8px;align-items:center}
-.pip{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--mute)}
-.pip.on{background:var(--gold);color:#2a1a08;border-color:var(--gold2)}
-.pip.done{border-color:var(--gold);color:var(--gold)}
-/* home */
-.home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:20px;text-align:center}
-.home h1{font-family:Cinzel,Kanit,serif;font-size:clamp(40px,9vw,84px);margin:0;color:var(--gold);letter-spacing:.04em;text-shadow:0 4px 0 #5a3a10,0 0 40px rgba(240,183,58,.35)}
-.home p{margin:0;color:var(--mute);font-size:clamp(15px,2.4vw,20px)}
-.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;width:min(760px,100%);margin-top:10px}
-.mode{min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-radius:18px;border-width:3px;background:linear-gradient(#4a3322,#2b1d12)}
-.mode b{font-size:clamp(24px,4vw,32px);color:var(--gold2)}
-.mode span{color:var(--mute);font-size:15px}
-.mode i{font-style:normal;font-size:54px}
-/* player */
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{text-align:center}
-.stat small{color:var(--mute);font-size:15px}
-.stat .n{font-size:clamp(56px,16vw,110px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
-.bag .n{color:var(--gold2)}
-.tent .n{color:var(--green)}
-.bag.flash .n{animation:pop .3s}
-@keyframes pop{50%{transform:scale(1.12)}}
-.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-.keys button{min-height:64px;font-size:24px;font-weight:700}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1 1 200px}
-.art{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:12px 0}
-.art b{color:var(--gold2)}
-/* board */
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.chip{background:var(--stone);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:18px}
-.chip b{color:var(--gold2);font-size:22px}
-.path{min-height:180px;display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}
-.card{width:clamp(84px,14vw,128px);aspect-ratio:3/4.2;border-radius:12px;border:3px solid;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;animation:flip .5s ease-out;text-align:center;padding:4px}
-.card .ic{font-size:clamp(30px,6vw,52px);line-height:1}
-.card .v{font-size:clamp(26px,5vw,44px);font-weight:700;line-height:1}
-.card .l{font-size:clamp(12px,1.8vw,15px)}
-.card.t{background:linear-gradient(#ffe39a,#d99a1c);border-color:#fff1c4;color:#2a1a08}
-.card.h{background:linear-gradient(#4b1812,#2a0d09);border-color:#c8453a}
-.card.a{background:linear-gradient(#2f5a5c,#173236);border-color:#7fd6d0}
-.card.x{outline:4px solid var(--red);outline-offset:3px}
-.card.taken{opacity:.45}
-.card .tg{position:absolute;bottom:-14px;min-height:30px;padding:2px 8px;font-size:13px;border-radius:999px}
-@keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
-.draw{width:100%;min-height:84px;font-size:clamp(22px,4vw,34px);margin:14px 0}
-.alert{display:none;text-align:center;background:#8a2a20;border:3px solid #ff9b8c;border-radius:14px;padding:14px;margin-top:12px}
-.alert.on{display:block;animation:shake .5s}
-.alert b{font-size:clamp(26px,6vw,48px);display:block}
-@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.split{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.split .res{font-size:20px}
-.split .res b{color:var(--gold2);font-size:26px}
-.step{min-height:44px;min-width:44px;padding:0;font-size:22px}
-.rem{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-/* modal */
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-.modal.on{display:flex}
-.modal .box{max-width:460px;width:100%;max-height:85vh;overflow:auto}
-.modal h3{margin:0 0 10px;color:var(--gold)}
-.tbl{width:100%;border-collapse:collapse;font-size:18px}
-.tbl td{padding:6px 4px;border-bottom:1px solid var(--line)}
-.tbl td:last-child{text-align:right;font-weight:700;color:var(--gold2)}
-.go{text-align:center;padding:10px}
-.go b{font-size:28px;color:var(--gold2)}
-.bigpop{font-size:clamp(56px,16vw,140px);font-weight:700;text-align:center;padding:40px 10px;line-height:1.1;border-radius:14px;animation:pop .35s}
-.bigpop.c{background:#2f6b3a;color:#fff;border:3px solid #7fd68a}
-.bigpop.g{background:linear-gradient(#ffd878,#e0a021);color:#2a1a08;border:3px solid #ffe9b0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-</head>
-<body>
-<div id="app"></div>
-<div class="modal" id="modal"><div class="panel box" id="box"></div></div>
-<script>
-const HZ=[{k:'snake',n:'งู',i:'🐍'},{k:'spider',n:'แมงมุม',i:'🕷️'},{k:'mummy',n:'มัมมี่',i:'🧟'},{k:'rock',n:'หินถล่ม',i:'🪨'},{k:'lava',n:'ลาวา',i:'🌋'}];
-const TR=[1,2,3,4,5,5,7,7,9,11,11,13,14,15,17];
-const KEY='incan-gold-v1';
-const artVal=r=>r>=4?10:5;
-const $=s=>document.querySelector(s);
-const esc=s=>String(s);
+  <head>
+    <meta charset="utf-8" />
+    <title>Incan Diamond</title>
+    <meta
+      name="claude:search"
+      content="เว็บแอปผู้ช่วยเล่นบอร์ดเกม Incan Diamond (Diamant) แบบออฟไลน์ มีโหมดผู้เล่นสำหรับนับทองในกระเป๋าและในเต็นท์ และโหมดสนามสำหรับจั่วการ์ดกลาง ตรวจกับดักซ้ำ ธีมวิหารอินคาสีน้ำตาลและทอง ใช้ได้ทั้งมือถือและแท็บเล็ต"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&family=Cinzel:wght@700&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #1d130c;
+        --stone: #2e2016;
+        --stone2: #3d2b1d;
+        --line: #6b4b2c;
+        --gold: #f0b73a;
+        --gold2: #ffd878;
+        --text: #f4e8d2;
+        --mute: #b39b7a;
+        --red: #e2503f;
+        --green: #5fbf6a;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        background: radial-gradient(
+            ellipse at 50% -10%,
+            #4a3220 0,
+            var(--bg) 60%
+          )
+          fixed;
+        color: var(--text);
+        font-family: Kanit, "Noto Sans Thai", system-ui, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        border: 2px solid var(--line);
+        background: var(--stone2);
+        border-radius: 10px;
+        min-height: 52px;
+        padding: 8px 14px;
+        touch-action: manipulation;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--gold2);
+        outline-offset: 2px;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .gold {
+        background: linear-gradient(#ffd878, #e0a021);
+        color: #2a1a08;
+        border-color: #ffe9b0;
+        font-weight: 700;
+      }
+      .green {
+        background: #2f6b3a;
+        border-color: #7fd68a;
+        font-weight: 700;
+      }
+      .red {
+        background: #8a2a20;
+        border-color: #ee7d6e;
+        font-weight: 700;
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 14px;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .top h2 {
+        margin: 0;
+        font-family: Cinzel, Kanit, serif;
+        color: var(--gold);
+        font-size: clamp(18px, 3vw, 26px);
+      }
+      .panel {
+        background: linear-gradient(var(--stone2), var(--stone));
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 14px;
+      }
+      .pips {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .pip {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: var(--mute);
+      }
+      .pip.on {
+        background: var(--gold);
+        color: #2a1a08;
+        border-color: var(--gold2);
+      }
+      .pip.done {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      /* home */
+      .home {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        padding: 20px;
+        text-align: center;
+      }
+      .home h1 {
+        font-family: Cinzel, Kanit, serif;
+        font-size: clamp(40px, 9vw, 84px);
+        margin: 0;
+        color: var(--gold);
+        letter-spacing: 0.04em;
+        text-shadow:
+          0 4px 0 #5a3a10,
+          0 0 40px rgba(240, 183, 58, 0.35);
+      }
+      .home p {
+        margin: 0;
+        color: var(--mute);
+        font-size: clamp(15px, 2.4vw, 20px);
+      }
+      .modes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+        width: min(760px, 100%);
+        margin-top: 10px;
+      }
+      .mode {
+        min-height: 190px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        border-radius: 18px;
+        border-width: 3px;
+        background: linear-gradient(#4a3322, #2b1d12);
+      }
+      .mode b {
+        font-size: clamp(24px, 4vw, 32px);
+        color: var(--gold2);
+      }
+      .mode span {
+        color: var(--mute);
+        font-size: 15px;
+      }
+      .mode i {
+        font-style: normal;
+        font-size: 54px;
+      }
+      /* player */
+      .pgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat small {
+        color: var(--mute);
+        font-size: 15px;
+      }
+      .stat .n {
+        font-size: clamp(56px, 16vw, 110px);
+        font-weight: 700;
+        line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+      }
+      .bag .n {
+        color: var(--gold2);
+      }
+      .tent .n {
+        color: var(--green);
+      }
+      .bag.flash .n {
+        animation: pop 0.3s;
+      }
+      @keyframes pop {
+        50% {
+          transform: scale(1.12);
+        }
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 12px 0;
+      }
+      .keys button {
+        min-height: 64px;
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .row > * {
+        flex: 1 1 200px;
+      }
+      .art {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: space-between;
+        margin: 12px 0;
+      }
+      .art b {
+        color: var(--gold2);
+      }
+      /* board */
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .chip {
+        background: var(--stone);
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 18px;
+      }
+      .chip b {
+        color: var(--gold2);
+        font-size: 22px;
+      }
+      .path {
+        min-height: 180px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-content: flex-start;
+      }
+      .card {
+        width: clamp(84px, 14vw, 128px);
+        aspect-ratio: 3/4.2;
+        border-radius: 12px;
+        border: 3px solid;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        position: relative;
+        animation: flip 0.5s ease-out;
+        text-align: center;
+        padding: 4px;
+      }
+      .card .ic {
+        font-size: clamp(30px, 6vw, 52px);
+        line-height: 1;
+      }
+      .card .v {
+        font-size: clamp(26px, 5vw, 44px);
+        font-weight: 700;
+        line-height: 1;
+      }
+      .card .l {
+        font-size: clamp(12px, 1.8vw, 15px);
+      }
+      .card.t {
+        background: linear-gradient(#ffe39a, #d99a1c);
+        border-color: #fff1c4;
+        color: #2a1a08;
+      }
+      .card.h {
+        background: linear-gradient(#4b1812, #2a0d09);
+        border-color: #c8453a;
+      }
+      .card.a {
+        background: linear-gradient(#2f5a5c, #173236);
+        border-color: #7fd6d0;
+      }
+      .card.x {
+        outline: 4px solid var(--red);
+        outline-offset: 3px;
+      }
+      .card.taken {
+        opacity: 0.45;
+      }
+      .card .tg {
+        position: absolute;
+        bottom: -14px;
+        min-height: 30px;
+        padding: 2px 8px;
+        font-size: 13px;
+        border-radius: 999px;
+      }
+      @keyframes flip {
+        from {
+          transform: rotateY(90deg) scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .draw {
+        width: 100%;
+        min-height: 84px;
+        font-size: clamp(22px, 4vw, 34px);
+        margin: 14px 0;
+      }
+      .alert {
+        display: none;
+        text-align: center;
+        background: #8a2a20;
+        border: 3px solid #ff9b8c;
+        border-radius: 14px;
+        padding: 14px;
+        margin-top: 12px;
+      }
+      .alert.on {
+        display: block;
+        animation: shake 0.5s;
+      }
+      .alert b {
+        font-size: clamp(26px, 6vw, 48px);
+        display: block;
+      }
+      @keyframes shake {
+        25% {
+          transform: translateX(-8px);
+        }
+        75% {
+          transform: translateX(8px);
+        }
+      }
+      .split {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .split .res {
+        font-size: 20px;
+      }
+      .split .res b {
+        color: var(--gold2);
+        font-size: 26px;
+      }
+      .step {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0;
+        font-size: 22px;
+      }
+      .rem {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      /* modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 10;
+      }
+      .modal.on {
+        display: flex;
+      }
+      .modal .box {
+        max-width: 460px;
+        width: 100%;
+        max-height: 85vh;
+        overflow: auto;
+      }
+      .modal h3 {
+        margin: 0 0 10px;
+        color: var(--gold);
+      }
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 18px;
+      }
+      .tbl td {
+        padding: 6px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      .tbl td:last-child {
+        text-align: right;
+        font-weight: 700;
+        color: var(--gold2);
+      }
+      .go {
+        text-align: center;
+        padding: 10px;
+      }
+      .go b {
+        font-size: 28px;
+        color: var(--gold2);
+      }
+      .bigpop {
+        font-size: clamp(56px, 16vw, 140px);
+        font-weight: 700;
+        text-align: center;
+        padding: 40px 10px;
+        line-height: 1.1;
+        border-radius: 14px;
+        animation: pop 0.35s;
+      }
+      .bigpop.c {
+        background: #2f6b3a;
+        color: #fff;
+        border: 3px solid #7fd68a;
+      }
+      .bigpop.g {
+        background: linear-gradient(#ffd878, #e0a021);
+        color: #2a1a08;
+        border: 3px solid #ffe9b0;
+      }
+      .diamond-wrap {
+        position: relative;
+        display: inline-block;
+        font-size: 64px;
+        line-height: 1;
+        margin-bottom: 8px;
+        animation: diamond-float 3s ease-in-out infinite;
+      }
 
-let S={mode:null,P:{round:1,bag:0,tent:0,art:0},G:null,n:2};
-function scaleTR(p){const f=p>5?1+(p-5)*0.1:1;return TR.map(v=>Math.max(1,Math.floor(v*f)))}
-function newGame(p){return{players:p,tr:scaleTR(p),round:1,deck:mkDeck(1,[],[]),path:[],removed:[],claimed:[],taken:[],busted:false,over:false}}
-function mkDeck(round,removed,claimed){
-  const d=[];
-  TR.forEach((v,i)=>d.push('t'+i));
-  HZ.forEach(h=>[0,1,2].forEach(j=>{const id='h'+h.k+j;if(!removed.includes(id))d.push(id)}));
-  for(let r=1;r<=round;r++){const id='a'+r;if(!claimed.includes(id))d.push(id)}
-  return d;
-}
-function card(id){
-  if(id[0]==='t')return{id,t:'t',v:((S.G&&S.G.tr)||TR)[+id.slice(1)]};
-  if(id[0]==='a')return{id,t:'a'};
-  const h=HZ.find(x=>id.startsWith('h'+x.k));return{id,t:'h',k:h.k,h};
-}
-function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(S,o)}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function set(fn){fn();save();render()}
+      .diamond-icon {
+        display: inline-block;
+        animation: diamond-glow 2s ease-in-out infinite;
+      }
 
-function ask(msg,ok,label){
-  $('#box').innerHTML=`<h3>ยืนยัน</h3><p style="font-size:18px">${msg}</p><div class="row"><button id="no">ยกเลิก</button><button id="yes" class="red">${label||'ยืนยัน'}</button></div>`;
-  $('#modal').classList.add('on');
-  $('#no').onclick=()=>$('#modal').classList.remove('on');
-  $('#yes').onclick=()=>{$('#modal').classList.remove('on');ok()};
-}
+      .diamond-wrap::before,
+      .diamond-wrap::after {
+        content: "✨";
+        position: absolute;
+        font-size: 20px;
+        pointer-events: none;
+        opacity: 0;
+        animation: sparkle 2.4s ease-in-out infinite;
+      }
 
-/* ---------- Home ---------- */
-function home(){
-  return `<div class="home"><div style="font-size:64px">🏺</div><h1>INCAN GOLD</h1><p>ผู้ช่วยเล่นบอร์ดเกมในวิหารอินคา ใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต</p>
+      .diamond-wrap::before {
+        top: -6px;
+        right: -12px;
+        animation-delay: 0s;
+      }
+
+      .diamond-wrap::after {
+        bottom: 2px;
+        left: -10px;
+        font-size: 14px;
+        animation-delay: 1.2s;
+      }
+
+      @keyframes diamond-glow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 6px rgba(96, 215, 255, 0.55))
+            drop-shadow(0 0 14px rgba(96, 215, 255, 0.25)) brightness(1);
+          transform: scale(1);
+        }
+        50% {
+          filter: drop-shadow(0 0 12px rgba(150, 235, 255, 0.95))
+            drop-shadow(0 0 28px rgba(56, 189, 248, 0.65)) brightness(1.18);
+          transform: scale(1.06);
+        }
+      }
+
+      @keyframes diamond-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.5) rotate(0deg);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.1) rotate(20deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div class="modal" id="modal"><div class="panel box" id="box"></div></div>
+    <script>
+      const HZ = [
+        { k: "snake", n: "งู", i: "🐍" },
+        { k: "spider", n: "แมงมุม", i: "🕷️" },
+        { k: "mummy", n: "มัมมี่", i: "🧟" },
+        { k: "rock", n: "หินถล่ม", i: "🪨" },
+        { k: "lava", n: "ลาวา", i: "🌋" },
+      ];
+      const TR = [1, 2, 3, 4, 5, 5, 7, 7, 9, 11, 11, 13, 14, 15, 17];
+      const KEY = "incan-gold-v1";
+      const artVal = (r) => (r >= 4 ? 10 : 5);
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) => String(s);
+
+      let S = {
+        mode: null,
+        P: { round: 1, bag: 0, tent: 0, art: 0 },
+        G: null,
+        n: 2,
+      };
+      function scaleTR(p) {
+        const f = p > 5 ? 1 + (p - 5) * 0.1 : 1;
+        return TR.map((v) => Math.max(1, Math.floor(v * f)));
+      }
+      function newGame(p) {
+        return {
+          players: p,
+          tr: scaleTR(p),
+          round: 1,
+          deck: mkDeck(1, [], []),
+          path: [],
+          removed: [],
+          claimed: [],
+          taken: [],
+          busted: false,
+          over: false,
+        };
+      }
+      function mkDeck(round, removed, claimed) {
+        const d = [];
+        TR.forEach((v, i) => d.push("t" + i));
+        HZ.forEach((h) =>
+          [0, 1, 2].forEach((j) => {
+            const id = "h" + h.k + j;
+            if (!removed.includes(id)) d.push(id);
+          }),
+        );
+        for (let r = 1; r <= round; r++) {
+          const id = "a" + r;
+          if (!claimed.includes(id)) d.push(id);
+        }
+        return d;
+      }
+      function card(id) {
+        if (id[0] === "t")
+          return { id, t: "t", v: ((S.G && S.G.tr) || TR)[+id.slice(1)] };
+        if (id[0] === "a") return { id, t: "a" };
+        const h = HZ.find((x) => id.startsWith("h" + x.k));
+        return { id, t: "h", k: h.k, h };
+      }
+      function load() {
+        try {
+          const r = localStorage.getItem(KEY);
+          if (r) {
+            const o = JSON.parse(r);
+            S = Object.assign(S, o);
+          }
+        } catch (e) {}
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(S));
+        } catch (e) {}
+      }
+      function set(fn) {
+        fn();
+        save();
+        render();
+      }
+
+      function ask(msg, ok, label) {
+        $("#box").innerHTML =
+          `<h3>ยืนยัน</h3><p style="font-size:18px">${msg}</p><div class="row"><button id="no">ยกเลิก</button><button id="yes" class="red">${label || "ยืนยัน"}</button></div>`;
+        $("#modal").classList.add("on");
+        $("#no").onclick = () => $("#modal").classList.remove("on");
+        $("#yes").onclick = () => {
+          $("#modal").classList.remove("on");
+          ok();
+        };
+      }
+
+      /* ---------- Home ---------- */
+      function home() {
+        return `<div class="home"><div class="diamond-wrap"><span class="diamond-icon">💎</span></div><h1>INCAN DIAMOND</h1><p></p>
   <div class="modes">
   <button class="mode" data-m="player"><i>🎒</i><b>โหมดผู้เล่น</b><span>นับทองในกระเป๋าและในเต็นท์ของคุณ</span></button>
   <button class="mode" data-m="board"><i>🃏</i><b>โหมดสนาม</b><span>กองการ์ดกลางโต๊ะ จั่วการ์ดและตรวจกับดัก</span></button>
   </div></div>`;
-}
-const pips=(r)=>`<div class="pips" aria-label="รอบที่ ${r}">${[1,2,3,4,5].map(i=>`<div class="pip ${i===r?'on':i<r?'done':''}">${i}</div>`).join('')}</div>`;
-const topbar=t=>`<div class="top"><button data-act="home">← เลือกโหมด</button><h2>${t}</h2></div>`;
+      }
+      const pips = (r) =>
+        `<div class="pips" aria-label="รอบที่ ${r}">${[1, 2, 3, 4, 5].map((i) => `<div class="pip ${i === r ? "on" : i < r ? "done" : ""}">${i}</div>`).join("")}</div>`;
+      const topbar = (t) =>
+        `<div class="top"><button data-act="home">← เลือกโหมด</button><h2>${t}</h2></div>`;
 
-/* ---------- Player ---------- */
-function player(){
-  const P=S.P;
-  return `<div class="wrap">${topbar('ผู้เล่น')}
+      /* ---------- Player ---------- */
+      function player() {
+        const P = S.P;
+        return `<div class="wrap">${topbar("ผู้เล่น")}
   <div class="panel" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:18px">รอบปัจจุบัน</span>${pips(P.round)}</div>
   <div class="pgrid">
    <div class="panel stat bag" id="bag"><small>ทองในกระเป๋า (เสี่ยงหาย)</small><div class="n">${P.bag}</div></div>
    <div class="panel stat tent"><small>ทองในเต็นท์ (ปลอดภัย)</small><div class="n">${P.tent}</div><button data-act="edittent" style="min-height:40px;padding:4px 12px">✏️ แก้ไข</button></div>
   </div>
   <div class="keys">
-   ${[1,5,10].map(n=>`<button class="gold" data-add="${n}">+${n}</button>`).join('')}
-   ${[1,5,10].map(n=>`<button data-add="-${n}">−${n}</button>`).join('')}
+   ${[1, 5, 10].map((n) => `<button class="gold" data-add="${n}">+${n}</button>`).join("")}
+   ${[1, 5, 10].map((n) => `<button data-add="-${n}">−${n}</button>`).join("")}
   </div>
   <div class="panel art"><span>โบราณวัตถุที่เก็บได้ในรอบนี้ <b>${P.art}</b> แต้ม <small style="color:var(--mute)">(ชิ้นละ ${artVal(P.round)})</small></span>
    <span class="row" style="flex:0 0 auto"><button class="step" data-art="-1" aria-label="ลดโบราณวัตถุ">−</button><button class="step gold" data-art="1" aria-label="เพิ่มโบราณวัตถุ">+</button></span></div>
@@ -167,137 +683,296 @@ function player(){
    <button class="gold" style="min-height:72px;font-size:20px" data-act="callgo">📢 ไปกันต่อ</button>
   </div>
   <div class="row" style="margin-top:12px">
-   <button data-act="pnext" ${P.round>=5?'disabled':''}>เริ่มรอบใหม่ (Next Round)</button>
+   <button data-act="pnext" ${P.round >= 5 ? "disabled" : ""}>เริ่มรอบใหม่ (Next Round)</button>
    <button data-act="preset">รีเซ็ตเกมใหม่ (Reset Game)</button>
   </div>
-  ${P.round>=5?`<p class="go">รอบสุดท้ายแล้ว ทองในเต็นท์รวม <b>${P.tent}</b></p>`:''}
+  ${P.round >= 5 ? `<p class="go">รอบสุดท้ายแล้ว ทองในเต็นท์รวม <b>${P.tent}</b></p>` : ""}
   </div>`;
-}
+      }
 
-/* ---------- Board ---------- */
-function board(){
-  const G=S.G;
-  const nAt=G.nAt||{};const nOf=id=>nAt[id]||S.n;
-  const tcs=G.path.map(card).filter(c=>c.t==='t'&&!G.taken.includes(c.id));
-  const last=tcs[tcs.length-1];
-  const total=tcs.reduce((s,c)=>s+c.v%nOf(c.id),0);
-  const n=S.n;
-  const split=last?`ใบล่าสุดแจกคนละ <b>${Math.floor(last.v/nOf(last.id))}</b><br>เศษบนการ์ดทั้งหมด <b>${total}</b>`:`<span style="color:var(--mute)">ไม่มีสมบัติที่ยังเหลือให้แบ่ง</span>`;
-  const cards=G.path.map(id=>{
-    const c=card(id),x=G.removed.includes(id)?' x':'';
-    if(c.t==='t'){const tk=G.taken.includes(id);return `<div class="card t${x}${tk?' taken':''}"><div class="ic">💎</div><div class="v">${c.v}</div>${!tk&&c.v%nOf(id)?`<div class="l">เศษ ${c.v%nOf(id)}</div>`:''}<button class="tg" data-take="${id}">${tk?'เก็บแล้ว':'มีคนเก็บ?'}</button></div>`}
-    if(c.t==='h')return `<div class="card h${x}"><div class="ic">${c.h.i}</div><div class="l">${c.h.n}</div></div>`;
-    const tk=G.taken.includes(id);
-    return `<div class="card a${tk?' taken':''}"><div class="ic">🗿</div><div class="v">${artVal(G.round)}</div><div class="l">โบราณวัตถุ</div><button class="tg ${tk?'':'gold'}" data-take="${id}">${tk?'เก็บแล้ว':'มีคนเก็บ?'}</button></div>`;
-  }).join('');
-  const hz=HZ.filter(h=>G.removed.some(r=>r.startsWith('h'+h.k)));
-  return `<div class="wrap">${topbar('สนามกลาง')}
+      /* ---------- Board ---------- */
+      function board() {
+        const G = S.G;
+        const nAt = G.nAt || {};
+        const nOf = (id) => nAt[id] || S.n;
+        const tcs = G.path
+          .map(card)
+          .filter((c) => c.t === "t" && !G.taken.includes(c.id));
+        const last = tcs[tcs.length - 1];
+        const total = tcs.reduce((s, c) => s + (c.v % nOf(c.id)), 0);
+        const n = S.n;
+        const split = last
+          ? `ใบล่าสุดแจกคนละ <b>${Math.floor(last.v / nOf(last.id))}</b><br>เศษบนการ์ดทั้งหมด <b>${total}</b>`
+          : `<span style="color:var(--mute)">ไม่มีสมบัติที่ยังเหลือให้แบ่ง</span>`;
+        const cards = G.path
+          .map((id) => {
+            const c = card(id),
+              x = G.removed.includes(id) ? " x" : "";
+            if (c.t === "t") {
+              const tk = G.taken.includes(id);
+              return `<div class="card t${x}${tk ? " taken" : ""}"><div class="ic">💎</div><div class="v">${c.v}</div>${!tk && c.v % nOf(id) ? `<div class="l">เศษ ${c.v % nOf(id)}</div>` : ""}<button class="tg" data-take="${id}">${tk ? "เก็บแล้ว" : "มีคนเก็บ?"}</button></div>`;
+            }
+            if (c.t === "h")
+              return `<div class="card h${x}"><div class="ic">${c.h.i}</div><div class="l">${c.h.n}</div></div>`;
+            const tk = G.taken.includes(id);
+            return `<div class="card a${tk ? " taken" : ""}"><div class="ic">🗿</div><div class="v">${artVal(G.round)}</div><div class="l">โบราณวัตถุ</div><button class="tg ${tk ? "" : "gold"}" data-take="${id}">${tk ? "เก็บแล้ว" : "มีคนเก็บ?"}</button></div>`;
+          })
+          .join("");
+        const hz = HZ.filter((h) =>
+          G.removed.some((r) => r.startsWith("h" + h.k)),
+        );
+        return `<div class="wrap">${topbar("สนามกลาง")}
   <div class="bar">${pips(G.round)}
-   <span class="chip">ผู้เล่น <b>${G.players||'-'}</b></span>
+   <span class="chip">ผู้เล่น <b>${G.players || "-"}</b></span>
    <span class="chip">กองเหลือ <b>${G.deck.length}</b></span>
-   <span class="chip">กับดักที่ถูกนำออก ${G.removed.length?G.removed.map(id=>card(id).h.i).join(' '):'–'}</span>
+   <span class="chip">กับดักที่ถูกนำออก ${G.removed.length ? G.removed.map((id) => card(id).h.i).join(" ") : "–"}</span>
    <button data-act="summary">ดูการ์ดที่เหลือ</button></div>
-  <div class="panel"><div class="path" id="path">${cards||'<p style="color:var(--mute);margin:auto">ยังไม่มีการ์ด กดจั่วใบแรกได้เลย</p>'}</div></div>
-  <div class="alert ${G.busted?'on':''}" role="alert"><b>⚠ TRAP! รอบนี้สิ้นสุดลงแล้ว!</b>กับดักซ้ำถูกนำออกจากเกมถาวร ผู้เล่นที่ยังอยู่ในวิหารเสียทองในกระเป๋าทั้งหมด</div>
-  <button class="gold draw" data-act="draw" ${G.busted||G.over||!G.deck.length?'disabled':''}>จั่วการ์ดใบต่อไป (Draw Next Card)</button>
+  <div class="panel"><div class="path" id="path">${cards || '<p style="color:var(--mute);margin:auto">ยังไม่มีการ์ด กดจั่วใบแรกได้เลย</p>'}</div></div>
+  <div class="alert ${G.busted ? "on" : ""}" role="alert"><b>⚠ TRAP! รอบนี้สิ้นสุดลงแล้ว!</b>กับดักซ้ำถูกนำออกจากเกมถาวร ผู้เล่นที่ยังอยู่ในวิหารเสียทองในกระเป๋าทั้งหมด</div>
+  <button class="gold draw" data-act="draw" ${G.busted || G.over || !G.deck.length ? "disabled" : ""}>จั่วการ์ดใบต่อไป (Draw Next Card)</button>
   <div class="row">
    <div class="panel split"><span>ผู้เล่นที่ยังลุยต่อ</span><button class="step" data-n="-1" aria-label="ลดจำนวนผู้เล่น">−</button><b style="font-size:26px">${n}</b><button class="step" data-n="1" aria-label="เพิ่มจำนวนผู้เล่น">+</button><span class="res">${split}</span></div>
   </div>
   <div class="row" style="margin-top:12px">
-   <button class="green" style="min-height:64px;font-size:18px" data-act="endround" ${G.over?'disabled':''}>${G.round>=5?'จบเกม (End Game)':'จบรอบ & เตรียมรอบถัดไป (End Round)'}</button>
+   <button class="green" style="min-height:64px;font-size:18px" data-act="endround" ${G.over ? "disabled" : ""}>${G.round >= 5 ? "จบเกม (End Game)" : "จบรอบ & เตรียมรอบถัดไป (End Round)"}</button>
    <button data-act="breset">รีเซ็ตเกมใหม่ (Reset Game)</button>
   </div>
-  ${G.over?`<p class="go">จบครบ 5 รอบแล้ว นับทองในเต็นท์ของทุกคนเพื่อหาผู้ชนะ <b>🏆</b></p>`:''}
+  ${G.over ? `<p class="go">จบครบ 5 รอบแล้ว นับทองในเต็นท์ของทุกคนเพื่อหาผู้ชนะ <b>🏆</b></p>` : ""}
   </div>`;
-}
+      }
 
-function setup(){
-  const p=S.setup||4,tr=scaleTR(p).slice().sort((a,b)=>a-b);
-  return `<div class="wrap">${topbar('ตั้งค่าเกม')}
+      function setup() {
+        const p = S.setup || 4,
+          tr = scaleTR(p)
+            .slice()
+            .sort((a, b) => a - b);
+        return `<div class="wrap">${topbar("ตั้งค่าเกม")}
   <div class="panel" style="text-align:center"><p style="font-size:20px;margin:0 0 8px">จำนวนผู้เล่นทั้งหมด</p>
   <div class="split" style="justify-content:center;gap:24px"><button class="step" style="min-height:64px;min-width:64px" data-sp="-1" aria-label="ลดผู้เล่น">−</button><b style="font-size:72px;color:var(--gold2)">${p}</b><button class="step gold" style="min-height:64px;min-width:64px" data-sp="1" aria-label="เพิ่มผู้เล่น">+</button></div>
-  <p style="color:var(--mute);margin:14px 0 4px">ค่าไพ่สมบัติที่ใช้ในเกม (สูงสุด <b style="color:var(--gold2)">${tr[tr.length-1]}</b>)</p>
-  <div style="font-size:19px;color:var(--gold2)">${tr.join(', ')}</div>
+  <p style="color:var(--mute);margin:14px 0 4px">ค่าไพ่สมบัติที่ใช้ในเกม (สูงสุด <b style="color:var(--gold2)">${tr[tr.length - 1]}</b>)</p>
+  <div style="font-size:19px;color:var(--gold2)">${tr.join(", ")}</div>
   <p style="color:var(--mute);font-size:14px">ผู้เล่นไม่เกิน 5 คนใช้ค่ามาตรฐาน หากมากกว่านั้นค่าจะเพิ่มคนละ 10%</p>
   <button class="gold draw" data-act="start">เริ่มเกม</button></div></div>`;
-}
-function summary(){
-  const G=S.G;
-  const rem=G.deck.map(card);
-  const tv=rem.filter(c=>c.t==='t').map(c=>c.v).sort((a,b)=>a-b);
-  const rows=HZ.map(h=>`<tr><td>${h.i} ${h.n}</td><td>${rem.filter(c=>c.k===h.k).length} / 3</td></tr>`).join('');
-  $('#box').innerHTML=`<h3>การ์ดที่เหลือในกอง (${G.deck.length})</h3>
-  <table class="tbl"><tr><td>💎 สมบัติ</td><td>${tv.length} / 15</td></tr>${rows}<tr><td>🗿 โบราณวัตถุ</td><td>${rem.filter(c=>c.t==='a').length}</td></tr></table>
-  <p style="color:var(--mute);margin:10px 0 4px">ค่าสมบัติที่ยังอยู่ในกอง</p><div style="font-size:18px;color:var(--gold2)">${tv.join(', ')||'–'}</div>
+      }
+      function summary() {
+        const G = S.G;
+        const rem = G.deck.map(card);
+        const tv = rem
+          .filter((c) => c.t === "t")
+          .map((c) => c.v)
+          .sort((a, b) => a - b);
+        const rows = HZ.map(
+          (h) =>
+            `<tr><td>${h.i} ${h.n}</td><td>${rem.filter((c) => c.k === h.k).length} / 3</td></tr>`,
+        ).join("");
+        $("#box").innerHTML = `<h3>การ์ดที่เหลือในกอง (${G.deck.length})</h3>
+  <table class="tbl"><tr><td>💎 สมบัติ</td><td>${tv.length} / 15</td></tr>${rows}<tr><td>🗿 โบราณวัตถุ</td><td>${rem.filter((c) => c.t === "a").length}</td></tr></table>
+  <p style="color:var(--mute);margin:10px 0 4px">ค่าสมบัติที่ยังอยู่ในกอง</p><div style="font-size:18px;color:var(--gold2)">${tv.join(", ") || "–"}</div>
   <button style="width:100%;margin-top:14px" id="x">ปิด</button>`;
-  $('#modal').classList.add('on');$('#x').onclick=()=>$('#modal').classList.remove('on');
-}
+        $("#modal").classList.add("on");
+        $("#x").onclick = () => $("#modal").classList.remove("on");
+      }
 
-function bigPop(text,cls){
-  const box=$('#box');box.style.maxWidth='760px';
-  box.innerHTML=`<div class="bigpop ${cls}">${text}</div><button id="x" style="width:100%;margin-top:14px;min-height:64px;font-size:22px">ปิด</button>`;
-  $('#modal').classList.add('on');
-  $('#x').onclick=()=>{$('#modal').classList.remove('on');box.style.maxWidth=''};
-}
-function editTent(){
-  $('#box').innerHTML=`<h3>แก้ไขทองในเต็นท์</h3><input id="tv" type="number" inputmode="numeric" min="0" value="${S.P.tent}" style="width:100%;font:inherit;font-size:32px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);text-align:center"><div class="row" style="margin-top:12px"><button id="no">ยกเลิก</button><button id="ok" class="gold">บันทึก</button></div>`;
-  $('#modal').classList.add('on');
-  const t=$('#tv');t.focus();t.select();
-  $('#no').onclick=()=>$('#modal').classList.remove('on');
-  const go=()=>{const v=Math.max(0,Math.round(+t.value||0));$('#modal').classList.remove('on');set(()=>{S.P.tent=v})};
-  $('#ok').onclick=go;
-  t.onkeydown=e=>{if(e.key==='Enter')go()};
-}
-/* ---------- Actions ---------- */
-function draw(){
-  const G=S.G;if(G.busted||G.over||!G.deck.length)return;
-  const i=Math.floor(Math.random()*G.deck.length);
-  const id=G.deck.splice(i,1)[0];
-  const c=card(id);
-  if(c.t==='t'){G.nAt=G.nAt||{};G.nAt[id]=S.n}
-  if(c.t==='h'&&G.path.some(p=>card(p).k===c.k)){G.busted=true;G.removed.push(id)}
-  G.path.push(id);
-}
-function endRound(){
-  const G=S.G;
-  G.claimed=G.claimed.concat(G.taken.filter(id=>id[0]==='a'));
-  if(G.round>=5){G.over=true;G.deck=[];return}
-  G.round++;G.path=[];G.taken=[];G.nAt={};G.busted=false;
-  G.deck=mkDeck(G.round,G.removed,G.claimed);
-}
+      function bigPop(text, cls) {
+        const box = $("#box");
+        box.style.maxWidth = "760px";
+        box.innerHTML = `<div class="bigpop ${cls}">${text}</div><button id="x" style="width:100%;margin-top:14px;min-height:64px;font-size:22px">ปิด</button>`;
+        $("#modal").classList.add("on");
+        $("#x").onclick = () => {
+          $("#modal").classList.remove("on");
+          box.style.maxWidth = "";
+        };
+      }
+      function editTent() {
+        $("#box").innerHTML =
+          `<h3>แก้ไขทองในเต็นท์</h3><input id="tv" type="number" inputmode="numeric" min="0" value="${S.P.tent}" style="width:100%;font:inherit;font-size:32px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--text);text-align:center"><div class="row" style="margin-top:12px"><button id="no">ยกเลิก</button><button id="ok" class="gold">บันทึก</button></div>`;
+        $("#modal").classList.add("on");
+        const t = $("#tv");
+        t.focus();
+        t.select();
+        $("#no").onclick = () => $("#modal").classList.remove("on");
+        const go = () => {
+          const v = Math.max(0, Math.round(+t.value || 0));
+          $("#modal").classList.remove("on");
+          set(() => {
+            S.P.tent = v;
+          });
+        };
+        $("#ok").onclick = go;
+        t.onkeydown = (e) => {
+          if (e.key === "Enter") go();
+        };
+      }
+      /* ---------- Actions ---------- */
+      function draw() {
+        const G = S.G;
+        if (G.busted || G.over || !G.deck.length) return;
+        const i = Math.floor(Math.random() * G.deck.length);
+        const id = G.deck.splice(i, 1)[0];
+        const c = card(id);
+        if (c.t === "t") {
+          G.nAt = G.nAt || {};
+          G.nAt[id] = S.n;
+        }
+        if (c.t === "h" && G.path.some((p) => card(p).k === c.k)) {
+          G.busted = true;
+          G.removed.push(id);
+        }
+        G.path.push(id);
+      }
+      function endRound() {
+        const G = S.G;
+        G.claimed = G.claimed.concat(G.taken.filter((id) => id[0] === "a"));
+        if (G.round >= 5) {
+          G.over = true;
+          G.deck = [];
+          return;
+        }
+        G.round++;
+        G.path = [];
+        G.taken = [];
+        G.nAt = {};
+        G.busted = false;
+        G.deck = mkDeck(G.round, G.removed, G.claimed);
+      }
 
-function render(){
-  const a=$('#app');
-  a.innerHTML=S.mode==='player'?player():S.mode==='board'?(S.G?board():setup()):home();
-  const p=$('#path');if(p)p.lastElementChild&&p.lastElementChild.scrollIntoView({block:'nearest'});
-}
+      function render() {
+        const a = $("#app");
+        a.innerHTML =
+          S.mode === "player"
+            ? player()
+            : S.mode === "board"
+              ? S.G
+                ? board()
+                : setup()
+              : home();
+        const p = $("#path");
+        if (p)
+          p.lastElementChild &&
+            p.lastElementChild.scrollIntoView({ block: "nearest" });
+      }
 
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const d=b.dataset;
-  if(d.m){return set(()=>{S.mode=d.m})}
-  if(d.add){return set(()=>{S.P.bag=Math.max(0,S.P.bag+ +d.add)}),(()=>{const el=$('#bag');if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}})()}
-  if(d.art){return set(()=>{S.P.art=Math.max(0,S.P.art+ +d.art*artVal(S.P.round))})}
-  if(d.sp){return set(()=>{S.setup=Math.min(20,Math.max(2,(S.setup||4)+ +d.sp))})}
-  if(d.n){return set(()=>{S.n=Math.min(20,Math.max(1,S.n+ +d.n));const G=S.G,lid=G&&G.path[G.path.length-1];if(lid&&lid[0]==='t'){G.nAt=G.nAt||{};G.nAt[lid]=S.n}})}
-  if(d.take){return set(()=>{const t=S.G.taken,i=t.indexOf(d.take);i<0?t.push(d.take):t.splice(i,1)})}
-  switch(d.act){
-    case'home':return set(()=>{S.mode=null});
-    case'camp':return set(()=>{S.P.tent+=S.P.bag+S.P.art;S.P.bag=0;S.P.art=0});
-    case'bust':return ask('ทองในกระเป๋าทั้งหมดจะหายไป ยืนยันหรือไม่',()=>set(()=>{S.P.bag=0;S.P.art=0}),'ใช่ หนีไม่ทัน');
-    case'pnext':return set(()=>{if(S.P.round<5){S.P.round++;S.P.bag=0;S.P.art=0}});
-    case'preset':return ask('ทองและรอบทั้งหมดจะถูกล้าง ยืนยันรีเซ็ตเกมใหม่หรือไม่',()=>set(()=>{S.P={round:1,bag:0,tent:0,art:0}}),'รีเซ็ตเกม');
-    case'draw':return set(draw);
-    case'endround':return set(endRound);
-    case'breset':return ask('สำรับและรอบทั้งหมดจะเริ่มใหม่ ยืนยันรีเซ็ตเกมหรือไม่',()=>set(()=>{S.G=null}),'รีเซ็ตเกม');
-    case'summary':return summary();
-    case'start':return set(()=>{const p=S.setup||4;S.n=p;S.G=newGame(p)});
-    case'edittent':return editTent();
-    case'callcamp':return bigPop('⛺ กลับเต็นท์','c');
-    case'callgo':return bigPop('⚔️ ไปกันต่อ','g');
-  }
-});
-load();render();
-</script>
-</body>
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const d = b.dataset;
+        if (d.m) {
+          return set(() => {
+            S.mode = d.m;
+          });
+        }
+        if (d.add) {
+          return (
+            set(() => {
+              S.P.bag = Math.max(0, S.P.bag + +d.add);
+            }),
+            (() => {
+              const el = $("#bag");
+              if (el) {
+                el.classList.remove("flash");
+                void el.offsetWidth;
+                el.classList.add("flash");
+              }
+            })()
+          );
+        }
+        if (d.art) {
+          return set(() => {
+            S.P.art = Math.max(0, S.P.art + +d.art * artVal(S.P.round));
+          });
+        }
+        if (d.sp) {
+          return set(() => {
+            S.setup = Math.min(20, Math.max(2, (S.setup || 4) + +d.sp));
+          });
+        }
+        if (d.n) {
+          return set(() => {
+            S.n = Math.min(20, Math.max(1, S.n + +d.n));
+            const G = S.G,
+              lid = G && G.path[G.path.length - 1];
+            if (lid && lid[0] === "t") {
+              G.nAt = G.nAt || {};
+              G.nAt[lid] = S.n;
+            }
+          });
+        }
+        if (d.take) {
+          return set(() => {
+            const t = S.G.taken,
+              i = t.indexOf(d.take);
+            i < 0 ? t.push(d.take) : t.splice(i, 1);
+          });
+        }
+        switch (d.act) {
+          case "home":
+            return set(() => {
+              S.mode = null;
+            });
+          case "camp":
+            return set(() => {
+              S.P.tent += S.P.bag + S.P.art;
+              S.P.bag = 0;
+              S.P.art = 0;
+            });
+          case "bust":
+            return ask(
+              "ทองในกระเป๋าทั้งหมดจะหายไป ยืนยันหรือไม่",
+              () =>
+                set(() => {
+                  S.P.bag = 0;
+                  S.P.art = 0;
+                }),
+              "ใช่ หนีไม่ทัน",
+            );
+          case "pnext":
+            return set(() => {
+              if (S.P.round < 5) {
+                S.P.round++;
+                S.P.bag = 0;
+                S.P.art = 0;
+              }
+            });
+          case "preset":
+            return ask(
+              "ทองและรอบทั้งหมดจะถูกล้าง ยืนยันรีเซ็ตเกมใหม่หรือไม่",
+              () =>
+                set(() => {
+                  S.P = { round: 1, bag: 0, tent: 0, art: 0 };
+                }),
+              "รีเซ็ตเกม",
+            );
+          case "draw":
+            return set(draw);
+          case "endround":
+            return set(endRound);
+          case "breset":
+            return ask(
+              "สำรับและรอบทั้งหมดจะเริ่มใหม่ ยืนยันรีเซ็ตเกมหรือไม่",
+              () =>
+                set(() => {
+                  S.G = null;
+                }),
+              "รีเซ็ตเกม",
+            );
+          case "summary":
+            return summary();
+          case "start":
+            return set(() => {
+              const p = S.setup || 4;
+              S.n = p;
+              S.G = newGame(p);
+            });
+          case "edittent":
+            return editTent();
+          case "callcamp":
+            return bigPop("⛺ กลับเต็นท์", "c");
+          case "callgo":
+            return bigPop("⚔️ ไปกันต่อ", "g");
+        }
+      });
+      load();
+      render();
+    </script>
+  </body>
 </html>
